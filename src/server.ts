@@ -1,5 +1,4 @@
 import express, { type Application, type Request, type Response } from "express";
-import { queryObjects } from "node:v8";
 import {Pool} from "pg"
 import config from "./config";
 const app:Application = express()
