@@ -1,9 +1,9 @@
 import express, { type Application, type Request, type Response } from "express";
 import { pool } from "./db";
+import { userRoute } from "./modules/users/user.route";
 const app:Application = express()
-const port = 5000
 
-app.use(express.json())
+app.use(express.json());
 app.use(express.text())
 app.use(express.urlencoded({extended:true}))
 
@@ -17,36 +17,9 @@ app.get('/', (req:Request, res:Response) => {
   })
 })
 
-app.post('/api/v1/users', async (req:Request, res:Response)=>{
-  // console.log(req.body)
-  // const body = req.body;
-  
-  try {
-  const {name,age,email, password} = req.body;
+app.use("/api/v1/users", userRoute)
 
-  const result = await pool.query(`
-    INSERT INTO users(name,age,email,password)
-    VALUES($1,$2,$3,$4) RETURNING *
-    `,[name,age,email,password]
-  ); 
 
-    // console.log(id)
-
-  res.status(201).json({
-    success: true,
-    message: "New user created",
-    // data: {section,name,age}, // -> ai data ta postmane e response hishabe dekhacche. 
-    data: result.rows[0]
-  })
-  } catch (error:any) {
-    res.status(500).json({
-    success: false,
-    message: error?.message,
-    error: error
-  })
-  }
-  
-});
 
 // getting all users and a single user with params
 app.get("/api/v1/users",async(req:Request, res:Response)=>{
