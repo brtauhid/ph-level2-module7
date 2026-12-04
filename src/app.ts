@@ -21,28 +21,8 @@ app.use("/api/v1/users", userRoute)
 
 
 
-// getting all users and a single user with params
-app.get("/api/v1/users",async(req:Request, res:Response)=>{
-  try {
-    const result = await pool.query(`
-      SELECT * FROM users
-      `)
-      // console.log(result)
-
-    res.status(200).json({
-      success:true,
-      message:"All user list retrived",
-      data:result.rows
-    })
-
-  } catch (error:any) {
-    res.status(500).json({
-    success: false,
-    message: error?.message,
-    error: error
-  })
-  }
-})
+// getting all users 
+app.use("/api/v1/users",userRoute)
 
 // getting single user details
 app.get("/api/v1/users/:id",async(req:Request,res:Response)=>{
