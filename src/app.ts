@@ -25,26 +25,9 @@ app.use("/api/v1/users", userRoute)
 app.use("/api/v1/users",userRoute)
 
 // getting single user details
-app.get("/api/v1/users/:id",async(req:Request,res:Response)=>{
-  try {
-    const {id} = req.params;
-    const result = await pool.query(`
-      SELECT * FROM users WHERE id=$1`,[id])
-      // console.log(result)
 
-      res.status(200).json({
-      success:true,
-      message:`Single user information retrived successfully`,
-      data:result.rows[0]
-    })
-  } catch (error:any) {
-    res.status(500).json({
-      success:false,
-      message:error?.message,
-      error:error
-    })
-  }
-})
+app.use("/api/v1/users/:id",userRoute)
+
 
 // update user information
 app.put("/api/v1/users/:id",async(req:Request,res:Response)=>{
