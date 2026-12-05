@@ -9,4 +9,6 @@ router.get("/", userController.getAllUsers)
 
 router.get("/:id", userController.getSingleUser)
 
+router.put("/api/v1/users/:id",userController.updateUser)
+
 export const userRoute = router;

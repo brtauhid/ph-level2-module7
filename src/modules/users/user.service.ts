@@ -29,9 +29,32 @@ const getSingleUserFromDB = async (id:string)=>{
       // console.log(result)
 }
 
+const updateUserFromDB = async (payload: any, id: string)=>{
+  const {name,password,age,is_Active} = payload;
+
+  const result = await pool.query(`
+    UPDATE users
+    SET
+    name = COALESCE($1,name),
+    password = COALESCE($2,password),
+    age = COALESCE($3,age),
+    is_Active = COALESCE($4,is_Active),
+    updated_At = NOW()
+    WHERE id=$5 RETURNING *
+    `,
+    [name ?? null, password ?? null, age ?? null, is_Active ?? null, id]);
+  
+    return result;
+}
+
+
+
+
+
 
 export const userService = {
     createUserIntoDB,
     getAllUsersFromDB,
-    getSingleUserFromDB
+    getSingleUserFromDB,
+    updateUserFromDB
 }
