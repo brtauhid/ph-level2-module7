@@ -30,71 +30,9 @@ app.use("/api/v1/users/:id",userRoute)
 
 
 // update user information
-app.put("/api/v1/users/:id",async(req:Request,res:Response)=>{
-
-  // name = COALESCE($1,name), -> ekhane COALESCE er mane hocche jodi $1(name) e kono update thake taile update ta hobe. r jodi kono update korar moto na thake taile null hishabe saita pass hobe and ager jai value ta ache saitai thakbe.
-// WHERE id=$5 -> kon id te update ta hobe ta bujhay
-// name ?? null -> ?? diye bujhacche j jodi name ta null or undifined hoy taile value ta NULL send korbe.
-// RETURNING * -> update korar pore result ta return korte hoy. tai RETURNING * use kora hoy
-// updated_At = NOW() -> jokhon e update kora hobe sai update er time ta DB te save hobe.
-  try {
-    const {id} = req.params;
-    const {name,password,age,is_Active} = req.body;
-    const result = await pool.query(`
-      UPDATE users
-      SET
-      name = COALESCE($1,name),
-      password = COALESCE($2,password),
-      age = COALESCE($3,age),
-      is_Active = COALESCE($4,is_Active),
-      updated_At = NOW()
-      WHERE id=$5 RETURNING *
-      `,[name ?? null, password ?? null, age ?? null, is_Active ?? null, id]);
-
-      console.log(result);
-
-      res.status(200).json({
-      success:true,
-      message:`Single user information updated successfully`,
-      data:result.rows[0]
-    })
-
-  } catch (error:any) {
-    res.status(500).json({
-    success: false,
-    message: error?.message,
-    error: error
-  })
-  }
-})
+app.use("/api/v1/users/:id",userRoute)
 
 // Delete user
-app.delete("/api/v1/users/:id", async(req:Request,res:Response)=>{
-  try {
-    const {id} = req.params;
-    const result = await pool.query(`
-      DELETE from users WHERE id=$1
-      `,[id])
-
-      if(result.rowCount===0){
-        res.status(404).json({
-      success:true,
-      message:"User not found!",
-    })
-      }
-
-      res.status(200).json({
-      success:true,
-      message:`User deleted successfully`,
-    })
-    
-  } catch (error:any) {
-    res.status(500).json({
-      success:false,
-      message:error?.message,
-      error:error
-    })
-  }
-})
+app.use("/api/v1/users/:id", userRoute)
 
 export default app

@@ -47,14 +47,19 @@ const updateUserFromDB = async (payload: any, id: string)=>{
     return result;
 }
 
+const deleteUserFromDB = async(id:string)=>{
+  const result = await pool.query(
+    `
+      DELETE from users WHERE id=$1
+    `,[id])
 
-
-
-
+    return result
+}
 
 export const userService = {
     createUserIntoDB,
     getAllUsersFromDB,
     getSingleUserFromDB,
-    updateUserFromDB
+    updateUserFromDB,
+    deleteUserFromDB
 }
