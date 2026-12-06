@@ -48,7 +48,24 @@ try {
     updated_at TIMESTAMP  DEFAULT NOW()
     )
     `)
+
+await pool.query(
+  `
+  CREATE TABLE IF NOT EXISTS settings(
+  id SERIAL PRIMARY KEY,
+  user_id INT UNIQUE REFERENCES users(id) ON DELETE CASCADE NOT NULL,
+  theme VARCHAR(15),
+  language VARCHAR(15),
+  notification_enabled BOOLEAN DEFAULT true,
+  timezone VARCHAR(50),
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP  DEFAULT NOW()
+  )`
+)
+
 } catch (error) { // kono error thakle ta show korbe
   console.log(error) // error message ta console e show korbe
 }
+
+
 };

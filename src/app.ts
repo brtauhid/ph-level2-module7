@@ -2,6 +2,7 @@ import express, { type Application, type Request, type Response } from "express"
 import { pool } from "./db";
 import { userRoute } from "./modules/users/user.route";
 import { profileRoute } from "./modules/profile/profile.route";
+import { settingsRoute } from "./modules/settings/settings.route";
 const app:Application = express()
 
 app.use(express.json());
@@ -20,21 +21,10 @@ app.get('/', (req:Request, res:Response) => {
 
 app.use("/api/v1/users", userRoute);
 app.use("/api/v1/profiles", profileRoute);
+app.use("/api/v1/settings",settingsRoute);
 
 
 
-// getting all users 
-app.use("/api/v1/users",userRoute)
 
-// getting single user details
-
-app.use("/api/v1/users/:id",userRoute)
-
-
-// update user information
-app.use("/api/v1/users/:id",userRoute)
-
-// Delete user
-app.use("/api/v1/users/:id", userRoute)
 
 export default app
