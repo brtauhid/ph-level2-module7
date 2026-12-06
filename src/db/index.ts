@@ -30,6 +30,24 @@ try {
     );
     `)
   console.log("Database Connected!!") // DB connect hole console e msg dibe
+
+
+  //Creating profile table===========================
+      // user_id INT UNIQUE REFERENCES users(id) ON DELETE CASCADE -> profile table e user_id ta store hobe ai field e. UNIQUE diye one to one relation bujhay. REFERENCES diye kono table er sathe realtion hobe sheta bujhay. users(id) diye user_id ta users table er id er sathe link hobe eta bujhay. ON DELETE CASCADE diye bujhay j jodi users table theke id delete kora hoy taile profile table theke o sai id er sathe link kora profile ta delete hoye jabe.
+
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS profile(
+    id SERIAL PRIMARY KEY,
+    user_id INT UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+    bio TEXT,
+    address TEXT,
+    phone VARCHAR(15),
+    gender VARCHAR(15),
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP  DEFAULT NOW()
+    )
+    `)
 } catch (error) { // kono error thakle ta show korbe
   console.log(error) // error message ta console e show korbe
 }
