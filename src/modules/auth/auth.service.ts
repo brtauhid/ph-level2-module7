@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import { pool } from "../../db";
+import jwt from 'jsonwebtoken';
 
 
 const loginUserFromDB = async(payload:{email:string, password:string})=>{
@@ -26,22 +27,22 @@ const { email, password } = payload;
   if (!matchPassword) {
     throw new Error("Invalid credentials tauhid!!");
   }
-   console.log(user.rows[0].is_active);
+//    console.log(user.rows[0].is_active);
   if (!user.rows[0].is_active) {
     throw new Error("Access denied!!");
   }
 
-  //   const jwtPayload = {
-//     id: user.rows[0].id,
-//     name: user.rows[0].name,
-//     email: user.rows[0].email,
-//   };
+    const jwtPayload = {
+    id: user.rows[0].id,
+    name: user.rows[0].name,
+    email: user.rows[0].email,
+  };
 
-//   const accessToken = jwt.sign(jwtPayload, "sadfsadfasdfadf", {
-//     expiresIn: "1d",
-//   });
+  const accessToken = jwt.sign(jwtPayload, "sadfsadfasdfadf", {
+    expiresIn: "1d",
+  });
 
-//   return { accessToken, user: user.rows[0] };
+  return { accessToken, user: user.rows[0] };
 
 };
 
