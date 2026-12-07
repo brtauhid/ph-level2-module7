@@ -1,15 +1,21 @@
 import { pool } from "../../db";
 import type { IUser } from "./user.interface";
-
+import bcrypt from "bcryptjs";
 
 const createUserIntoDB = async (payload:IUser)=>{
 const {name,age,email, password} = payload;
 
+const hash = await bcrypt.hash(password, 10);
+
+console.log(hash)
+
   const result = await pool.query(`
     INSERT INTO users(name,age,email,password)
     VALUES($1,$2,$3,$4) RETURNING *
-    `,[name,age,email,password]
+    `,[name,age,email,hash]
   ); 
+
+  delete result.rows[0].password
 
   return result
 }
