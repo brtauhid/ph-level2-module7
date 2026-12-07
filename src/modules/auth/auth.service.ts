@@ -31,7 +31,7 @@ const { email, password } = payload;
     throw new Error("Access denied!!");
   }
 
-//   const jwtPayload = {
+  //   const jwtPayload = {
 //     id: user.rows[0].id,
 //     name: user.rows[0].name,
 //     email: user.rows[0].email,
