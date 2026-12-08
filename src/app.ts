@@ -3,20 +3,12 @@ import { userRoute } from "./modules/users/user.route";
 import { profileRoute } from "./modules/profile/profile.route";
 import { settingsRoute } from "./modules/settings/settings.route";
 import { authRouter } from "./modules/auth/auth.router";
-const app:Application = express()
+import logger from "./middleware/logger";
 import fs from "fs";
+const app:Application = express()
 
 // Custom middlewares
-app.use((req, res, next) => {
-  // console.log('Method ->, URL ->, Time:',req.method, req.url, Date.now());
-
-  const log = `\nMethod ->${req.method}, URL ->${req.url}, Time:${Date.now()}\n`
-
-  fs.appendFile("logger.txt",log,(err)=>{
-    console.log(err)
-  })
-  next();
-});
+app.use(logger);
 
 //Built-in middlewares
 app.use(express.json());

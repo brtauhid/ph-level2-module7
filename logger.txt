@@ -2,3 +2,7 @@
 Method ->GET, URL ->/, Time:1796709812249
 
 Method ->GET, URL ->/api/v1/users, Time:1796709821086
+
+Method ->GET, URL ->/api/v1/users/1, Time:1796710599882
+
+Method ->GET, URL ->/api/v1/users/1, Time:1796710646359
